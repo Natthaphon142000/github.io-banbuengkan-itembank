@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ระบบคลังข้อสอบมาตรฐานตามตัวชี้วัดปลายทาง ป.1–ป.6 โรงเรียนบ้านบึงกาฬ สำนักงานเขตพื้นที่การศึกษาประถมศึกษาบึงกาฬ">
+<meta name="theme-color" content="#0c1f4a">
+<meta property="og:title" content="ระบบคลังข้อสอบมาตรฐาน โรงเรียนบ้านบึงกาฬ">
+<meta property="og:description" content="คลังข้อสอบตามตัวชี้วัดปลายทาง 8 กลุ่มสาระ ป.1–ป.6 จัดชุดข้อสอบและส่งออก Word ตามแบบฟอร์มโรงเรียน">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/webp" href="assets/logo.webp">
+<title>ระบบคลังข้อสอบมาตรฐาน โรงเรียนบ้านบึงกาฬ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<style>
+  body { font-family: 'Sarabun', 'Tahoma', sans-serif; }
+  .frac { display: inline-flex; flex-direction: column; align-items: stretch; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 .12em; font-size: .92em; }
+  .frac > span { padding: 0 .18em; }
+  .frac > span:first-child { border-bottom: 1.6px solid currentColor; padding-bottom: .05em; }
+  .frac > span:last-child { padding-top: .08em; }
+  .frac-w { margin-left: .1em; }
+  .svgbox svg { max-width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; }
+  /* ---- เอกลักษณ์โรงเรียน: น้ำเงินกรมท่า + ทอง (สีตราโรงเรียน) ---- */
+  :root { --navy: #0c1f4a; --navy-2: #16306b; --gold: #c9a227; --gold-soft: #ecd78f; --paper: #f4f5f8; }
+  body { display: flex; flex-direction: column; min-height: 100vh; background: var(--paper); }
+  body > main { flex: 1 0 auto; width: 100%; }
+  .site-head { position: relative; color: #fff; background: radial-gradient(900px 340px at 88% -30%, rgba(64, 104, 196, .55), transparent 65%), linear-gradient(180deg, #0f2556 0%, var(--navy) 100%); border-bottom: 4px solid var(--gold); }
+  .site-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 2px; background: var(--navy); }
+  .head-in { max-width: 80rem; margin: 0 auto; padding: 26px 16px 28px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .crest { width: 92px; height: 92px; flex: none; border-radius: 50%; background: #fff; padding: 7px; object-fit: contain; box-shadow: 0 0 0 2px var(--gold), 0 0 0 7px rgba(201, 162, 39, .22); }
+  .titles { flex: 1 1 300px; min-width: 0; }
+  .titles h1 { font-family: 'Noto Serif Thai', 'Sarabun', serif; font-weight: 700; font-size: clamp(27px, 3.4vw, 40px); line-height: 1.2; }
+  .titles .school { font-family: 'Noto Serif Thai', 'Sarabun', serif; font-weight: 600; color: var(--gold-soft); font-size: clamp(19px, 2.2vw, 26px); line-height: 1.3; margin-top: 2px; }
+  .titles .rule { width: 64px; height: 2px; background: var(--gold); margin: 10px 0 8px; }
+  .titles .office { color: #c9d3ea; font-size: 15px; }
+  .stats { display: grid; grid-template-columns: repeat(4, auto); border-left: 1px solid rgba(255, 255, 255, .2); }
+  .stats > div { padding: 2px 20px; border-right: 1px solid rgba(255, 255, 255, .2); text-align: center; }
+  .stats b { display: block; font-size: 28px; line-height: 1.15; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+  .stats span { display: block; font-size: 13.5px; color: #c9d3ea; white-space: nowrap; }
+  @media (max-width: 760px) {
+    .head-in { gap: 16px; padding-block: 20px 22px; }
+    .crest { width: 68px; height: 68px; padding: 5px; }
+    .titles { flex: 1 1 0; }
+    .titles .rule { margin: 8px 0 6px; }
+    .titles .office { font-size: 13.5px; }
+    .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; border-left: 0; border-top: 1px solid rgba(255, 255, 255, .2); padding-top: 12px; }
+    .stats > div { padding: 0 6px; }
+    .stats > div:last-child { border-right: 0; }
+    .stats b { font-size: 22px; }
+    .stats span { font-size: 12.5px; white-space: normal; }
+    .tab-btn { margin-right: 18px; font-size: 15px; }
+  }
+  .site-nav { background: #fff; border-bottom: 1px solid #e2e5ec; box-shadow: 0 1px 0 rgba(12, 31, 74, .04); }
+  .tab-btn { background: none; border: 0; border-bottom: 3px solid transparent; color: #475569; font-weight: 600; font-size: 16px; padding: 14px 2px 11px; margin-right: 28px; }
+  .tab-btn:hover { color: var(--navy); }
+  .tab-btn[aria-selected="true"] { color: var(--navy); border-bottom-color: var(--gold); }
+  .site-foot { margin-top: 40px; color: #d5dcec; background: var(--navy); border-top: 4px solid var(--gold); }
+  .foot-in { max-width: 80rem; margin: 0 auto; padding: 22px 16px 26px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .foot-in .crest { width: 54px; height: 54px; padding: 4px; box-shadow: 0 0 0 1.5px var(--gold); }
+  .foot-in .who { flex: 1 1 280px; min-width: 0; }
+  .foot-in .who p:first-child { color: #fff; font-weight: 600; font-size: 16px; }
+  .foot-in .who p:last-child { font-size: 14px; }
+  .foot-in .copy { font-size: 14px; color: var(--gold-soft); }
+  @media print { .site-head, .site-nav, .site-foot { display: none !important; } }
+  .opt-correct { background: #dcfce7; border-color: #16a34a; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 9999px; font-size: 12px; font-weight: 600; border: 1px solid transparent; }
+  dialog::backdrop { background: rgba(15, 23, 42, .55); }
+  .scroll-x { overflow-x: auto; }
+  table.bp th, table.bp td { border: 1px solid #cbd5e1; padding: 6px 8px; vertical-align: top; }
+  table.bp th { background: #e0e7ff; }
+  @media print { .no-print { display: none !important; } }
+</style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+
+<header class="site-head">
+  <div class="head-in">
+    <img class="crest" src="data:image/webp;base64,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" alt="ตราโรงเรียนบ้านบึงกาฬ" width="92" height="92">
+    <div class="titles">
+      <h1>ระบบคลังข้อสอบมาตรฐาน</h1>
+      <p class="school">โรงเรียนบ้านบึงกาฬ</p>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="office">สำนักงานเขตพื้นที่การศึกษาประถมศึกษาบึงกาฬ</p>
+    </div>
+    <div id="stats" class="stats"></div>
+  </div>
+</header>
+
+<nav class="site-nav sticky top-0 z-20 no-print">
+  <div class="max-w-7xl mx-auto px-4 flex flex-wrap" role="tablist">
+    <button class="tab-btn" data-tab="bank" aria-selected="true">คลังข้อสอบ</button>
+    <button class="tab-btn" data-tab="set" aria-selected="false">ชุดข้อสอบของฉัน <span id="cartCount" class="ml-1 inline-block min-w-[1.6rem] text-center rounded-full px-2 text-sm text-white" style="background:var(--navy)">0</span></button>
+    <button class="tab-btn" data-tab="data" aria-selected="false">นำเข้า / สำรองข้อมูล</button>
+  </div>
+</nav>
+
+<main class="max-w-7xl mx-auto px-4 py-5">
+
+  <!-- ===================== คลังข้อสอบ ===================== -->
+  <section id="tab-bank">
+    <div class="bg-white rounded-xl shadow-sm border p-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <label class="block text-sm font-semibold">กลุ่มสาระการเรียนรู้
+          <select id="fSubject" class="mt-1 w-full border rounded-lg px-2 py-2 font-normal"></select></label>
+        <label class="block text-sm font-semibold">ระดับชั้น
+          <select id="fGrade" class="mt-1 w-full border rounded-lg px-2 py-2 font-normal"></select></label>
+        <label class="block text-sm font-semibold lg:col-span-2">ตัวชี้วัดปลายทาง
+          <select id="fInd" class="mt-1 w-full border rounded-lg px-2 py-2 font-normal"></select></label>
+        <label class="block text-sm font-semibold">ระดับความยาก
+          <select id="fDiff" class="mt-1 w-full border rounded-lg px-2 py-2 font-normal">
+            <option value="">ทุกระดับ</option><option>ง่าย</option><option>ปานกลาง</option><option>ยาก</option>
+          </select></label>
+      </div>
+      <div class="mt-3 flex flex-col md:flex-row gap-3 md:items-end">
+        <label class="block text-sm font-semibold flex-1">ค้นหาคำในโจทย์ / ตัวเลือก / รหัส
+          <input id="fQ" type="search" placeholder="เช่น แผนภูมิรูปภาพ, นาฬิกา, MA-P1-012" class="mt-1 w-full border rounded-lg px-3 py-2 font-normal"></label>
+        <label class="inline-flex items-center gap-2 font-semibold text-sm bg-emerald-50 border border-emerald-300 rounded-lg px-3 py-2 cursor-pointer select-none">
+          <input id="toggleAns" type="checkbox" class="w-5 h-5 accent-emerald-600"> แสดงเฉลยและคำอธิบาย (สำหรับครู)</label>
+        <button id="btnReset" class="px-3 py-2 rounded-lg border text-sm hover:bg-slate-50">ล้างตัวกรอง</button>
+      </div>
+      <div class="mt-3 border-t pt-3 flex flex-wrap items-center gap-2 text-sm">
+        <span class="font-semibold">🎲 สุ่มข้อสอบตามตัวชี้วัด:</span>
+        <span>ตัวชี้วัดละ</span>
+        <input id="randN" type="number" min="1" max="10" value="2" class="w-16 border rounded-lg px-2 py-1 text-center">
+        <span>ข้อ จากทุกตัวชี้วัดที่ตรงกับตัวกรองปัจจุบัน</span>
+        <button id="btnRandom" class="px-3 py-1.5 rounded-lg bg-indigo-700 text-white font-semibold hover:bg-indigo-800">สุ่มเข้าชุดข้อสอบ</button>
+        <button id="btnAddAll" class="px-3 py-1.5 rounded-lg border border-indigo-700 text-indigo-800 font-semibold hover:bg-indigo-50">เพิ่มทุกข้อที่กรองได้</button>
+      </div>
+    </div>
+    <div id="bankInfo" class="mt-4 text-sm text-slate-600"></div>
+    <div id="bankList" class="mt-3 grid grid-cols-1 xl:grid-cols-2 gap-4"></div>
+    <div class="mt-4 text-center"><button id="btnMore" class="hidden px-5 py-2 rounded-lg bg-white border font-semibold hover:bg-slate-50">แสดงเพิ่ม</button></div>
+  </section>
+
+  <!-- ===================== ชุดข้อสอบ ===================== -->
+  <section id="tab-set" hidden>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="lg:col-span-1 space-y-4">
+        <div class="bg-white rounded-xl shadow-sm border p-4">
+          <h2 class="font-bold text-lg text-blue-900">หัวกระดาษข้อสอบ</h2>
+          <div class="mt-3 grid grid-cols-1 gap-2 text-sm" id="headerForm">
+            <label class="font-semibold">รูปแบบไฟล์ Word
+              <select data-h="fmt" class="mt-1 w-full border rounded-lg px-2 py-1.5 font-normal bg-white">
+                <option value="form">แบบฟอร์มข้อสอบโรงเรียนบ้านบึงกาฬ (หน้าปก + ข้อสอบ 2 คอลัมน์)</option>
+                <option value="std">แบบมาตรฐาน (1 คอลัมน์)</option>
+              </select></label>
+            <label class="font-semibold">ชื่อโรงเรียน<input data-h="school" class="mt-1 w-full border rounded-lg px-2 py-1.5 font-normal" placeholder="เช่น โรงเรียนบ้านบึงกาฬ"></label>
+            <div class="form-only grid grid-cols-1 gap-2 rounded-lg bg-amber-50 border border-amber-200 p-2">
+              <div class="text-amber-900 font-semibold">ข้อมูลเฉพาะแบบฟอร์มโรงเรียน</div>
+              <label class="font-semibold">สำนักงานเขตพื้นที่<input data-h="area" class="mt-1 w-full border rounded-lg px-2 py-1.5 font-normal" placeholder="สำนักงานเขตพื้นที่การศึกษาประถมศึกษาบึงกาฬ"></label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="font-semibold">ประเภทการสอบ
+                  <select data-h="etype" class="mt-1 w-full border rounded-lg px-2 py-1.5 font-normal bg-white">
+                    <option value="ปลายปี">ปลายปี</option><option value="กลางปี">กลางปี</option>
+                    <option value="ปลายภาค">ปลายภาค</option><option value="กลางภาค">กลางภาค</option><option value="">(ไม่ระบุ)</option>
+                  </select></label>
+                <label class="font-semibold">คะแนนตอนที่ 1<input data-h="p1s" class="mt-1 w-full border rounded-lg px-2 py-1.5 font-normal" placeholder="ว่าง = จำนวนข้อ"></label>
+                <label class="font-semibold">ตอนที่ 2 (อัตนัย) จำนวนข้อ<input data-h="p2n" type="number" min="0" max="30" class="mt-1 w-full border rounded-lg px-2 py-1.5 font-normal" placeholder="0 = ไม่มี"></label>
+                <label class="font-semibold">คะแนนตอนที่ 2<input data-h="p2s" class="mt-1 w-full border rounded-lg px-2 py-1.5 font-normal" placeholder="เช่น 10"></label>
+              </div>
+              <label class="font-semibold">โจทย์ตอนที่ 2 (พิมพ์บรรทัดละ 1 ข้อ ถ้าเว้นว่างจะเว้นที่ให้เขียนโจทย์เอง)<textarea data-h="p2q" rows="3" class="mt-1 w-full border rounded-lg px-2 py-1.5 font-normal"></textarea></label>
+              <label class="font-semibold">ลิงก์ศึกษาข้อมูลตัวชี้วัดเพิ่มเติม<input data-h="link" class="mt-1 w-full border rounded-lg px-2 py-1.5 font-normal" placeholder="(ไม่บังคับ)"></label>
+            </div>
+            <label class="font-semibold std-only">ชื่อแบบทดสอบ<input data-h="title" class="mt-1 w-full border rounded-lg px-2 py-1.5 font-normal" placeholder="เช่น แบบทดสอบวัดผลสัมฤทธิ์ปลายภาค"></label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="font-semibold">วิชา<input data-h="subject" class="mt-1 w-full border rounded-lg px-2 py-1.5 font-normal" placeholder="คณิตศาสตร์"></label>
+              <label class="font-semibold">ระดับชั้น<input data-h="grade" class="mt-1 w-full border rounded-lg px-2 py-1.5 font-normal" placeholder="ประถมศึกษาปีที่ 1"></label>
+              <label class="font-semibold">ภาคเรียนที่<input data-h="term" class="mt-1 w-full border rounded-lg px-2 py-1.5 font-normal" placeholder="2"></label>
+              <label class="font-semibold">ปีการศึกษา<input data-h="year" class="mt-1 w-full border rounded-lg px-2 py-1.5 font-normal" placeholder="2569"></label>
+              <label class="font-semibold">เวลาสอบ (นาที)<input data-h="time" class="mt-1 w-full border rounded-lg px-2 py-1.5 font-normal" placeholder="60"></label>
+              <label class="font-semibold">คะแนนเต็ม<input data-h="full" class="mt-1 w-full border rounded-lg px-2 py-1.5 font-normal" placeholder="ว่างไว้ = จำนวนข้อ"></label>
+            </div>
+            <label class="font-semibold std-only">คำชี้แจง<textarea data-h="instr" rows="3" class="mt-1 w-full border rounded-lg px-2 py-1.5 font-normal"></textarea></label>
+            <label class="inline-flex items-center gap-2 font-semibold"><input type="checkbox" data-h="teacher" class="w-4 h-4"> แนบส่วนสำหรับครู (เฉลยและตารางวิเคราะห์) ในไฟล์เดียวกัน</label>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm border p-4 space-y-2">
+          <button id="btnDocx" class="w-full px-4 py-3 rounded-lg bg-blue-800 text-white font-bold text-lg hover:bg-blue-900">⬇️ ส่งออกเป็นไฟล์ Word (.docx)</button>
+          <div id="docxStatus" class="text-sm text-slate-600"></div>
+          <div class="grid grid-cols-2 gap-2 text-sm">
+            <button id="btnShuffle" class="px-3 py-2 rounded-lg border hover:bg-slate-50">🔀 สลับลำดับข้อ</button>
+            <button id="btnSortInd" class="px-3 py-2 rounded-lg border hover:bg-slate-50">↕️ เรียงตามตัวชี้วัด</button>
+            <button id="btnExportSet" class="px-3 py-2 rounded-lg border hover:bg-slate-50">💾 บันทึกชุดนี้ (JSON)</button>
+            <button id="btnClearSet" class="px-3 py-2 rounded-lg border border-red-300 text-red-700 hover:bg-red-50">🗑️ ล้างชุดข้อสอบ</button>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-2 space-y-4">
+        <div class="bg-white rounded-xl shadow-sm border p-4">
+          <h2 class="font-bold text-lg text-blue-900">ผังการสร้างข้อสอบ (Test Blueprint)</h2>
+          <div id="blueprint" class="mt-3 scroll-x text-sm"></div>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm border p-4">
+          <h2 class="font-bold text-lg text-blue-900">รายการข้อสอบในชุด</h2>
+          <p class="text-xs text-slate-500">การแก้ไขในชุดข้อสอบไม่กระทบข้อสอบต้นฉบับในคลัง</p>
+          <div id="setList" class="mt-3 space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== นำเข้า / สำรอง ===================== -->
+  <section id="tab-data" hidden>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="bg-white rounded-xl shadow-sm border p-4 space-y-3">
+        <h2 class="font-bold text-lg text-blue-900">นำเข้าข้อสอบ (Import JSON)</h2>
+        <p class="text-sm">เลือกไฟล์ .json ที่มีข้อสอบ (รองรับหลายไฟล์พร้อมกัน) ข้อสอบที่รหัสซ้ำกับที่มีอยู่จะถูกแทนที่ด้วยฉบับใหม่ ข้อมูลที่นำเข้าจะถูกจำไว้ในเบราว์เซอร์นี้</p>
+        <input id="fileImport" type="file" accept=".json,application/json" multiple class="block w-full text-sm file:mr-3 file:px-4 file:py-2 file:rounded-lg file:border-0 file:bg-indigo-700 file:text-white file:font-semibold">
+        <details class="text-sm">
+          <summary class="cursor-pointer font-semibold">หรือวางข้อความ JSON ที่นี่</summary>
+          <textarea id="pasteJson" rows="6" class="mt-2 w-full border rounded-lg p-2 font-mono text-xs" placeholder='[{"id":"TH-P1-001", ...}]'></textarea>
+          <button id="btnPaste" class="mt-2 px-3 py-1.5 rounded-lg bg-indigo-700 text-white font-semibold">นำเข้าข้อความ</button>
+        </details>
+        <div id="importLog" class="text-sm"></div>
+        <h2 class="font-bold text-lg text-blue-900 pt-2 border-t">สำรองข้อมูล (Export JSON)</h2>
+        <div class="flex flex-wrap gap-2 text-sm">
+          <button id="btnExportAll" class="px-3 py-2 rounded-lg bg-blue-800 text-white font-semibold">ส่งออกคลังทั้งหมด</button>
+          <button id="btnExportImported" class="px-3 py-2 rounded-lg border">ส่งออกเฉพาะที่นำเข้า</button>
+          <button id="btnClearImported" class="px-3 py-2 rounded-lg border border-red-300 text-red-700">ลบข้อสอบที่นำเข้าทั้งหมด</button>
+        </div>
+        <details class="text-sm border rounded-lg p-3 bg-slate-50">
+          <summary class="cursor-pointer font-semibold">รูปแบบข้อมูลข้อสอบ (สำหรับเตรียมไฟล์เอง)</summary>
+<pre class="mt-2 text-xs whitespace-pre-wrap font-mono">[
+  {
+    "id": "SC-P4-001",                 // รหัสข้อสอบ (ไม่ซ้ำ)
+    "subject": "วิทยาศาสตร์และเทคโนโลยี", // ต้องตรงกับชื่อกลุ่มสาระ 8 กลุ่ม
+    "grade": "ป.4",
+    "indicatorCode": "ว 1.2 ป.4/1",
+    "indicatorText": "คำอธิบายตัวชี้วัดฉบับเต็ม",
+    "difficulty": "ง่าย | ปานกลาง | ยาก",
+    "question": "โจทย์",
+    "svg": "&lt;svg ...&gt;...&lt;/svg&gt;  หรือ \"\"",
+    "options": ["ตัวเลือก 1", "ตัวเลือก 2", "ตัวเลือก 3", "ตัวเลือก 4"],
+    "answer": 0,                       // ลำดับตัวเลือกที่ถูก (0 = ก) หรือ "ก"
+    "explanation": "คำอธิบายเฉลย"
+  }
+]</pre>
+        </details>
+      </div>
+      <div class="bg-white rounded-xl shadow-sm border p-4">
+        <h2 class="font-bold text-lg text-blue-900">ความครอบคลุมของคลังข้อสอบ</h2>
+        <p class="text-sm text-slate-600">จำนวนข้อสอบ / จำนวนตัวชี้วัดปลายทางที่มีข้อสอบ เทียบกับจำนวนตัวชี้วัดปลายทางทั้งหมดในเอกสารหลักสูตร</p>
+        <div id="coverage" class="mt-3 scroll-x text-sm"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot no-print">
+  <div class="foot-in">
+    <img class="crest" src="data:image/webp;base64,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" alt="" width="54" height="54">
+    <div class="who">
+      <p>พัฒนาโดยกลุ่มบริหารงานวิชาการ โรงเรียนบ้านบึงกาฬ</p>
+      <p>สำนักงานเขตพื้นที่การศึกษาประถมศึกษาบึงกาฬ</p>
+    </div>
+    <p class="copy">© <span id="cpYear">2569</span> โรงเรียนบ้านบึงกาฬ สงวนลิขสิทธิ์</p>
+  </div>
+</footer>
+
+<!-- ===================== แก้ไขข้อสอบ ===================== -->
+<dialog id="editDlg" class="rounded-xl p-0 w-[min(760px,95vw)]">
+  <form method="dialog" class="p-5 space-y-3" id="editForm">
+    <div class="flex items-start justify-between gap-3">
+      <h3 class="font-bold text-lg text-blue-900">แก้ไขข้อสอบ <span id="editId" class="text-slate-500 text-sm"></span></h3>
+      <button value="cancel" class="text-2xl leading-none px-2" aria-label="ปิด">×</button>
+    </div>
+    <label class="block text-sm font-semibold">โจทย์<textarea id="eQ" rows="3" class="mt-1 w-full border rounded-lg p-2 font-normal"></textarea></label>
+    <div id="eOpts" class="space-y-2"></div>
+    <div class="flex flex-wrap gap-3 items-end text-sm">
+      <label class="font-semibold">คำตอบที่ถูก<select id="eAns" class="mt-1 block border rounded-lg px-2 py-1.5 font-normal"></select></label>
+      <label class="font-semibold">ระดับความยาก<select id="eDiff" class="mt-1 block border rounded-lg px-2 py-1.5 font-normal"><option>ง่าย</option><option>ปานกลาง</option><option>ยาก</option></select></label>
+      <button type="button" id="eAddOpt" class="px-3 py-1.5 rounded-lg border">+ เพิ่มตัวเลือก</button>
+    </div>
+    <label class="block text-sm font-semibold">คำอธิบายเฉลย<textarea id="eExp" rows="3" class="mt-1 w-full border rounded-lg p-2 font-normal"></textarea></label>
+    <details class="text-sm"><summary class="cursor-pointer font-semibold">โค้ดภาพประกอบ SVG (ขั้นสูง)</summary>
+      <textarea id="eSvg" rows="5" class="mt-2 w-full border rounded-lg p-2 font-mono text-xs"></textarea>
+      <div id="eSvgPrev" class="svgbox mt-2 flex justify-center"></div>
+    </details>
+    <div class="flex justify-end gap-2 pt-2 border-t">
+      <button value="cancel" class="px-4 py-2 rounded-lg border">ยกเลิก</button>
+      <button id="eSave" value="save" class="px-4 py-2 rounded-lg bg-blue-800 text-white font-semibold">บันทึกการแก้ไข</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="askDlg" class="rounded-xl p-0 w-[min(440px,92vw)]">
+  <form method="dialog" class="p-5 space-y-4">
+    <p id="askMsg" class="text-[16px] leading-relaxed"></p>
+    <div class="flex justify-end gap-2">
+      <button value="no" class="px-4 py-2 rounded-lg border hover:bg-slate-50">ยกเลิก</button>
+      <button value="yes" class="px-4 py-2 rounded-lg bg-red-700 text-white font-semibold hover:bg-red-800">ยืนยัน</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2 rounded-lg shadow-lg text-sm opacity-0 pointer-events-none transition-opacity z-50"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/docx@9.7.1/dist/index.iife.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+/* =====================================================================
+   ข้อมูลข้อสอบที่ฝังในระบบ: ครบ 8 กลุ่มสาระ ป.1–ป.6
+   405 ตัวชี้วัดปลายทาง รวม 3,015 ข้อ (อย่างน้อย 60 ข้อ ต่อวิชา ต่อชั้น)
+   ข้อสอบเพิ่มเติมนำเข้าได้จากแท็บ "นำเข้า / สำรองข้อมูล"
+   ===================================================================== */
+/* ฉบับไฟล์เดี่ยว: ข้อสอบฝังอยู่ในไฟล์นี้ | ฉบับเว็บออนไลน์: เป็น null แล้วโหลดจาก items.json */
+let EMBEDDED_ITEMS = null;
+const DATA_DIR = "data/"; /* โฟลเดอร์ไฟล์ข้อมูล เมื่อไม่ได้ฝังข้อสอบไว้ในหน้า */
+
+/* จำนวนตัวชี้วัดปลายทางตามเอกสารหลักสูตร (ใช้แสดงความครอบคลุม) */
+const IND_TOTALS = {
+  "ภาษาไทย": [9, 9, 8, 7, 9, 12],
+  "คณิตศาสตร์": [7, 8, 13, 10, 10, 13],
+  "วิทยาศาสตร์และเทคโนโลยี": [9, 8, 13, 12, 13, 18],
+  "สังคมศึกษา ศาสนา และวัฒนธรรม": [9, 12, 9, 12, 14, 15],
+  "สุขศึกษาและพลศึกษา": [5, 6, 7, 6, 10, 9],
+  "ศิลปะ": [7, 9, 8, 11, 10, 11],
+  "การงานอาชีพ": [1, 1, 1, 3, 3, 2],
+  "ภาษาต่างประเทศ (ภาษาอังกฤษ)": [6, 6, 6, 6, 6, 6]
+};
+const SUBJECTS = Object.keys(IND_TOTALS);
+const GRADES = ["ป.1", "ป.2", "ป.3", "ป.4", "ป.5", "ป.6"];
+const DIFFS = ["ง่าย", "ปานกลาง", "ยาก"];
+const LETTERS = ["ก", "ข", "ค", "ง", "จ", "ฉ"];
+const GRADE_FULL = { "ป.1": "ประถมศึกษาปีที่ 1", "ป.2": "ประถมศึกษาปีที่ 2", "ป.3": "ประถมศึกษาปีที่ 3", "ป.4": "ประถมศึกษาปีที่ 4", "ป.5": "ประถมศึกษาปีที่ 5", "ป.6": "ประถมศึกษาปีที่ 6" };
+const PAGE = 30;
+
+/* ---------- storage (ปลอดภัยแม้เบราว์เซอร์ปิด localStorage) ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } }
+};
+const DEFAULT_HEADER = { school: "", title: "แบบทดสอบวัดผลสัมฤทธิ์ทางการเรียน", subject: "", grade: "", term: "", year: "", time: "", full: "",
+  instr: "1. ข้อสอบเป็นแบบปรนัย เลือกคำตอบที่ถูกต้องที่สุดเพียงคำตอบเดียว\n2. ทำเครื่องหมาย ✗ ทับตัวอักษรหน้าคำตอบที่เลือก", teacher: true,
+  fmt: "form", area: "", etype: "ปลายปี", p1s: "", p2n: "", p2s: "", p2q: "", link: "" };
+let imported = store.get("ib_imported_v1", []);
+let cart = store.get("ib_cart_v1", []);
+let header = Object.assign({}, DEFAULT_HEADER, store.get("ib_header_v1", {}));
+let showAns = false, shown = PAGE, editIdx = -1;
+const f = { subject: "", grade: "", ind: "", diff: "", q: "" };
+
+/* ---------- utilities ---------- */
+const $ = (s) => document.querySelector(s);
+/* ---------- เศษส่วน: แยกข้อความเป็นชิ้น {t: ข้อความ} หรือ {w: จำนวนเต็ม, n: ตัวเศษ, d: ตัวส่วน} ---------- */
+const FRAC_RE = /(\d+ )?(\d+|□)\/(\d+|□)(?![\d\/□])/g;
+function fracParts(s) {
+  s = String(s ?? ""); const out = []; let last = 0, m;
+  FRAC_RE.lastIndex = 0;
+  while ((m = FRAC_RE.exec(s))) {
+    let start = m.index, whole = m[1] ? m[1].trim() : "";
+    if (whole && (/[\d.,\/]$/.test(s.slice(0, start)) || /(ที่|ข้อ|ขั้น|ลำดับ)\s*$/.test(s.slice(0, start)))) { start += m[1].length; whole = ""; }
+    if (/[\d.,\/]$/.test(s.slice(0, start))) continue; /* เช่น ป.2/1, 1.5/100, 12/5/2567 ไม่ใช่เศษส่วน */
+    if (start > last) out.push({ t: s.slice(last, start) });
+    out.push({ w: whole, n: m[2], d: m[3] });
+    last = m.index + m[0].length;
+  }
+  if (last < s.length) out.push({ t: s.slice(last) });
+  return out;
+}
+/* แสดงผลบนหน้าเว็บ: ตัวเศษอยู่บน ตัวส่วนอยู่ล่าง */
+function fx(s) {
+  return fracParts(s).map((p) => p.t != null ? esc(p.t)
+    : `${p.w ? `<span class="frac-w">${p.w}</span>` : ""}<span class="frac" aria-label="${p.w ? p.w + " และ " : ""}${p.n} ส่วน ${p.d}"><span>${p.n}</span><span>${p.d}</span></span>`).join("");
+}
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.style.opacity = 1; clearTimeout(toast._t); toast._t = setTimeout(() => (t.style.opacity = 0), 2600); }
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function codeKey(code) { return String(code).replace(/\d+/g, (d) => d.padStart(3, "0")); }
+function saveCart() { store.set("ib_cart_v1", cart); $("#cartCount").textContent = cart.length; }
+
+function cleanSvg(s) {
+  if (!s || typeof s !== "string" || !s.includes("<svg")) return "";
+  try {
+    const doc = new DOMParser().parseFromString(s, "image/svg+xml");
+    const r = doc.documentElement;
+    if (!r || r.nodeName.toLowerCase() !== "svg" || doc.getElementsByTagName("parsererror").length) return "";
+    ["script", "foreignObject", "iframe", "object", "embed"].forEach((t) => [...r.getElementsByTagName(t)].forEach((n) => n.remove()));
+    [r, ...r.getElementsByTagName("*")].forEach((n) => [...n.attributes].forEach((a) => {
+      if (/^on/i.test(a.name) || /javascript:/i.test(a.value) || (/href$/i.test(a.name) && !/^#/.test(a.value))) n.removeAttribute(a.name);
+    }));
+    if (!r.getAttribute("xmlns")) r.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    return new XMLSerializer().serializeToString(r);
+  } catch (e) { return ""; }
+}
+
+function normalizeItem(raw, i) {
+  if (!raw || typeof raw !== "object") return null;
+  const opts = Array.isArray(raw.options) ? raw.options.map((o) => String(o ?? "").trim()).filter((o) => o !== "") : [];
+  if (!raw.question || opts.length < 2) return null;
+  let ans = raw.answer;
+  if (typeof ans === "string") { const li = LETTERS.indexOf(ans.trim().replace(".", "")); ans = li >= 0 ? li : parseInt(ans, 10); }
+  if (!Number.isInteger(ans) || ans < 0 || ans >= opts.length) return null;
+  return {
+    id: String(raw.id || `IMP-${Date.now().toString(36)}-${i}`),
+    subject: SUBJECTS.includes(raw.subject) ? raw.subject : (SUBJECTS.find((s) => String(raw.subject || "").includes(s.split(" ")[0])) || String(raw.subject || "ไม่ระบุ")),
+    grade: String(raw.grade || "").replace(/^ป(\d)$/, "ป.$1"),
+    indicatorCode: String(raw.indicatorCode || "-"),
+    indicatorText: String(raw.indicatorText || ""),
+    difficulty: DIFFS.includes(raw.difficulty) ? raw.difficulty : "ปานกลาง",
+    question: String(raw.question),
+    svg: typeof raw.svg === "string" ? raw.svg : "",
+    options: opts, answer: ans,
+    explanation: String(raw.explanation || "")
+  };
+}
+
+function bank() {
+  const m = new Map();
+  (EMBEDDED_ITEMS || []).forEach((it) => m.set(it.id, it));
+  imported.forEach((it) => m.set(it.id, it));
+  return [...m.values()];
+}
+function inCart(id) { return cart.some((c) => c.id === id); }
+
+/* ---------- filters ---------- */
+function matchBase(it) {
+  return (!f.subject || it.subject === f.subject) && (!f.grade || it.grade === f.grade);
+}
+function filtered() {
+  const q = f.q.trim().toLowerCase();
+  return bank().filter((it) => matchBase(it) && (!f.ind || it.indicatorCode === f.ind) && (!f.diff || it.difficulty === f.diff) &&
+    (!q || [it.id, it.question, it.indicatorCode, it.indicatorText, ...it.options].join(" ").toLowerCase().includes(q)))
+    .sort((a, b) => GRADES.indexOf(a.grade) - GRADES.indexOf(b.grade) || codeKey(a.indicatorCode).localeCompare(codeKey(b.indicatorCode)) || a.id.localeCompare(b.id));
+}
+function fillSelects() {
+  const all = bank();
+  const sc = {}; all.forEach((it) => (sc[it.subject] = (sc[it.subject] || 0) + 1));
+  $("#fSubject").innerHTML = `<option value="">ทุกกลุ่มสาระ (8 กลุ่ม)</option>` +
+    SUBJECTS.map((s) => `<option value="${esc(s)}">${esc(s)} (${sc[s] || 0} ข้อ)</option>`).join("");
+  $("#fSubject").value = f.subject;
+  const gc = {}; all.filter((it) => !f.subject || it.subject === f.subject).forEach((it) => (gc[it.grade] = (gc[it.grade] || 0) + 1));
+  $("#fGrade").innerHTML = `<option value="">ทุกระดับชั้น</option>` + GRADES.map((g) => `<option value="${g}">${g} (${gc[g] || 0} ข้อ)</option>`).join("");
+  $("#fGrade").value = f.grade;
+  fillIndSelect();
+}
+function fillIndSelect() {
+  const m = new Map();
+  bank().filter(matchBase).forEach((it) => {
+    const k = it.indicatorCode; if (!m.has(k)) m.set(k, { text: it.indicatorText, n: 0, g: it.grade }); m.get(k).n++;
+  });
+  const list = [...m.entries()].sort((a, b) => GRADES.indexOf(a[1].g) - GRADES.indexOf(b[1].g) || codeKey(a[0]).localeCompare(codeKey(b[0])));
+  if (f.ind && !m.has(f.ind)) f.ind = "";
+  $("#fInd").innerHTML = `<option value="">ทุกตัวชี้วัดปลายทาง (${list.length})</option>` +
+    list.map(([k, v]) => `<option value="${esc(k)}">${esc(k)} — ${esc(v.text.length > 70 ? v.text.slice(0, 70) + "…" : v.text)} (${v.n})</option>`).join("");
+  $("#fInd").value = f.ind;
+}
+
+/* ---------- render: bank ---------- */
+function diffBadge(d) {
+  const c = d === "ง่าย" ? "bg-green-100 text-green-800 border-green-300" : d === "ยาก" ? "bg-rose-100 text-rose-800 border-rose-300" : "bg-amber-100 text-amber-800 border-amber-300";
+  return `<span class="badge ${c}">${esc(d)}</span>`;
+}
+function itemBody(it, withAns) {
+  const svg = cleanSvg(it.svg);
+  return `
+    <p class="mt-3 font-semibold text-[17px] leading-relaxed">${fx(it.question)}</p>
+    ${svg ? `<div class="svgbox my-3 flex justify-center">${svg}</div>` : ""}
+    <ol class="mt-2 space-y-1.5">
+      ${it.options.map((o, j) => `<li class="flex gap-2 border rounded-lg px-3 py-1.5 ${withAns && j === it.answer ? "opt-correct" : "border-slate-200"}">
+        <span class="font-bold w-6 shrink-0">${LETTERS[j]}.</span><span>${fx(o)}</span>${withAns && j === it.answer ? `<span class="ml-auto text-green-700 font-bold">✓</span>` : ""}</li>`).join("")}
+    </ol>
+    ${withAns ? `<div class="mt-3 rounded-lg bg-emerald-50 border border-emerald-300 p-3 text-sm">
+      <div class="font-bold text-emerald-800">เฉลย: ${LETTERS[it.answer]}. ${fx(it.options[it.answer])}</div>
+      <div class="mt-1 leading-relaxed">${fx(it.explanation)}</div></div>` : ""}`;
+}
+function indBox(it) {
+  return `<div class="mt-2 rounded-lg bg-indigo-50 border border-indigo-200 px-3 py-2 text-sm">
+    <span class="badge bg-indigo-700 text-white mr-1">ตัวชี้วัดปลายทาง ${esc(it.indicatorCode)}</span>
+    <span class="text-indigo-950">${esc(it.indicatorText)}</span></div>`;
+}
+function renderBank() {
+  const list = filtered();
+  const ind = new Set(list.map((i) => i.indicatorCode)).size;
+  $("#bankInfo").innerHTML = list.length
+    ? `พบ <b>${list.length}</b> ข้อ จาก <b>${ind}</b> ตัวชี้วัดปลายทาง`
+    : `<div class="bg-white border rounded-xl p-6 text-center">ยังไม่มีข้อสอบตามตัวกรองนี้<br><span class="text-slate-500">กลุ่มสาระ/ระดับชั้นที่ยังไม่มีข้อสอบ สามารถนำเข้าไฟล์ JSON ได้ที่แท็บ “นำเข้า / สำรองข้อมูล”</span></div>`;
+  $("#bankList").innerHTML = list.slice(0, shown).map((it) => {
+    const added = inCart(it.id);
+    return `<article class="bg-white rounded-xl shadow-sm border p-4 flex flex-col">
+      <div class="flex flex-wrap gap-1.5 items-center">
+        <span class="badge bg-slate-800 text-white">${esc(it.id)}</span>
+        <span class="badge bg-sky-100 text-sky-900 border-sky-300">${esc(it.subject)}</span>
+        <span class="badge bg-violet-100 text-violet-900 border-violet-300">${esc(it.grade)}</span>
+        ${diffBadge(it.difficulty)}
+      </div>
+      ${indBox(it)}
+      ${itemBody(it, showAns)}
+      <div class="mt-auto pt-3 flex justify-end">
+        <button data-add="${esc(it.id)}" class="px-4 py-2 rounded-lg font-semibold text-sm ${added ? "bg-emerald-100 text-emerald-800 border border-emerald-400" : "bg-blue-800 text-white hover:bg-blue-900"}">
+          ${added ? "✓ อยู่ในชุดข้อสอบแล้ว (คลิกเพื่อนำออก)" : "+ เพิ่มลงชุดข้อสอบ"}</button>
+      </div></article>`;
+  }).join("");
+  $("#btnMore").classList.toggle("hidden", list.length <= shown);
+  $("#btnMore").textContent = `แสดงเพิ่ม (เหลืออีก ${Math.max(0, list.length - shown)} ข้อ)`;
+}
+function renderStats() {
+  const all = bank();
+  const subj = new Set(all.map((i) => i.subject)).size;
+  const ind = new Set(all.map((i) => i.subject + i.indicatorCode)).size;
+  const nf = (n) => Number(n).toLocaleString("th-TH");
+  $("#stats").innerHTML = [[nf(all.length), "ข้อสอบ"], [nf(ind), "ตัวชี้วัด"], [`${subj}/8`, "กลุ่มสาระ"], [nf(imported.length), "นำเข้าเพิ่ม"]]
+    .map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
+}
+
+/* ---------- cart / set ---------- */
+function addToCart(it) { if (!inCart(it.id)) { cart.push(clone(it)); return true; } return false; }
+function toggleCart(id) {
+  const it = bank().find((x) => x.id === id); if (!it) return;
+  if (inCart(id)) { cart = cart.filter((c) => c.id !== id); toast("นำออกจากชุดข้อสอบแล้ว"); }
+  else { addToCart(it); toast(`เพิ่มข้อ ${id} แล้ว (รวม ${cart.length + 0} ข้อ)`); }
+  saveCart(); renderBank(); renderSet();
+}
+function randomPick() {
+  const n = Math.max(1, Math.min(10, parseInt($("#randN").value, 10) || 1));
+  const groups = new Map();
+  filtered().forEach((it) => { const k = it.subject + "|" + it.indicatorCode; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(it); });
+  if (!groups.size) return toast("ไม่มีข้อสอบตามตัวกรองปัจจุบัน");
+  let added = 0, short = 0;
+  groups.forEach((arr) => {
+    const already = arr.filter((it) => inCart(it.id)).length;
+    const need = Math.max(0, n - already);
+    const pool = shuffle(arr.filter((it) => !inCart(it.id)));
+    pool.slice(0, need).forEach((it) => { if (addToCart(it)) added++; });
+    if (pool.length < need) short++;
+  });
+  saveCart(); renderBank(); renderSet();
+  toast(`สุ่มเพิ่ม ${added} ข้อ จาก ${groups.size} ตัวชี้วัด` + (short ? ` (มี ${short} ตัวชี้วัดที่ข้อสอบไม่พอ)` : ""));
+}
+
+function blueprintRows(items) {
+  const m = new Map();
+  items.forEach((it, i) => {
+    const k = it.subject + "|" + it.indicatorCode;
+    if (!m.has(k)) m.set(k, { it, nums: [], e: 0, m: 0, h: 0 });
+    const r = m.get(k); r.nums.push(i + 1);
+    if (it.difficulty === "ง่าย") r.e++; else if (it.difficulty === "ยาก") r.h++; else r.m++;
+  });
+  return [...m.values()];
+}
+function renderBlueprint() {
+  if (!cart.length) { $("#blueprint").innerHTML = `<p class="text-slate-500">ยังไม่มีข้อสอบในชุด เลือกจากแท็บ “คลังข้อสอบ” หรือใช้ปุ่มสุ่มตามตัวชี้วัด</p>`; return; }
+  const rows = blueprintRows(cart);
+  const t = rows.reduce((a, r) => ({ e: a.e + r.e, m: a.m + r.m, h: a.h + r.h }), { e: 0, m: 0, h: 0 });
+  const pct = (x) => Math.round((x * 100) / cart.length);
+  $("#blueprint").innerHTML = `<table class="bp w-full border-collapse min-w-[640px]">
+    <thead><tr><th>ที่</th><th>รหัสตัวชี้วัด</th><th class="text-left">ตัวชี้วัดปลายทาง</th><th>ข้อที่</th><th>ง่าย</th><th>ปานกลาง</th><th>ยาก</th><th>รวม</th></tr></thead>
+    <tbody>${rows.map((r, i) => `<tr><td class="text-center">${i + 1}</td>
+      <td class="whitespace-nowrap font-semibold">${esc(r.it.indicatorCode)}<div class="text-xs font-normal text-slate-500">${esc(r.it.subject)} ${esc(r.it.grade)}</div></td>
+      <td>${esc(r.it.indicatorText)}</td><td class="text-center">${r.nums.join(", ")}</td>
+      <td class="text-center">${r.e}</td><td class="text-center">${r.m}</td><td class="text-center">${r.h}</td><td class="text-center font-bold">${r.nums.length}</td></tr>`).join("")}</tbody>
+    <tfoot><tr class="font-bold bg-slate-50"><td colspan="4" class="text-right">รวม ${rows.length} ตัวชี้วัด</td>
+      <td class="text-center">${t.e}<div class="text-xs font-normal">${pct(t.e)}%</div></td>
+      <td class="text-center">${t.m}<div class="text-xs font-normal">${pct(t.m)}%</div></td>
+      <td class="text-center">${t.h}<div class="text-xs font-normal">${pct(t.h)}%</div></td>
+      <td class="text-center">${cart.length} ข้อ</td></tr></tfoot></table>
+    <p class="mt-2 text-xs text-slate-500">สัดส่วนความยากที่แนะนำ ง่าย : ปานกลาง : ยาก = 30 : 50 : 20</p>`;
+}
+function renderSetList() {
+  if (!cart.length) { $("#setList").innerHTML = `<p class="text-slate-500">ยังไม่มีข้อสอบ</p>`; return; }
+  $("#setList").innerHTML = cart.map((it, i) => `<div class="border rounded-xl p-3">
+    <div class="flex flex-wrap items-center gap-1.5">
+      <span class="text-lg font-bold text-blue-900 mr-1">ข้อ ${i + 1}</span>
+      <span class="badge bg-slate-800 text-white">${esc(it.id)}</span>
+      <span class="badge bg-indigo-700 text-white">${esc(it.indicatorCode)}</span>${diffBadge(it.difficulty)}
+      ${it._edited ? `<span class="badge bg-orange-100 text-orange-800 border-orange-300">แก้ไขแล้ว</span>` : ""}
+      <div class="ml-auto flex gap-1 no-print">
+        <button data-act="up" data-i="${i}" class="px-2 py-1 rounded border hover:bg-slate-50" title="เลื่อนขึ้น" ${i === 0 ? "disabled" : ""}>↑</button>
+        <button data-act="down" data-i="${i}" class="px-2 py-1 rounded border hover:bg-slate-50" title="เลื่อนลง" ${i === cart.length - 1 ? "disabled" : ""}>↓</button>
+        <button data-act="edit" data-i="${i}" class="px-2 py-1 rounded border border-blue-400 text-blue-800 hover:bg-blue-50">แก้ไข</button>
+        <button data-act="del" data-i="${i}" class="px-2 py-1 rounded border border-red-300 text-red-700 hover:bg-red-50">ลบ</button>
+      </div></div>
+    <details class="mt-1"><summary class="cursor-pointer text-[15px]">${fx(it.question)}</summary>${itemBody(it, true)}</details></div>`).join("");
+}
+function renderHeaderForm() {
+  document.querySelectorAll("[data-h]").forEach((el) => {
+    const k = el.dataset.h;
+    if (el.type === "checkbox") el.checked = !!header[k]; else el.value = header[k] ?? "";
+  });
+  syncFmtUI();
+}
+function syncFmtUI() {
+  const isForm = (header.fmt || "form") === "form";
+  document.querySelectorAll(".form-only").forEach((el) => (el.style.display = isForm ? "" : "none"));
+  document.querySelectorAll(".std-only").forEach((el) => (el.style.display = isForm ? "none" : ""));
+  const b = $("#btnDocx");
+  if (b) b.textContent = isForm ? "⬇️ ส่งออก Word ตามแบบฟอร์มโรงเรียน (.docx)" : "⬇️ ส่งออกเป็นไฟล์ Word (.docx)";
+}
+function renderSet() { renderBlueprint(); renderSetList(); saveCart(); }
+
+/* ---------- edit dialog ---------- */
+function optRow(v, j) {
+  return `<div class="flex items-center gap-2"><span class="font-bold w-6">${LETTERS[j]}.</span>
+    <input class="eOpt flex-1 border rounded-lg px-2 py-1.5" value="${esc(v)}">
+    <button type="button" data-rm="${j}" class="px-2 py-1 rounded border text-red-700" title="ลบตัวเลือก">×</button></div>`;
+}
+function refreshAnsSelect(n, cur) {
+  $("#eAns").innerHTML = Array.from({ length: n }, (_, j) => `<option value="${j}">${LETTERS[j]}</option>`).join("");
+  $("#eAns").value = Math.min(cur, n - 1);
+}
+function openEdit(i) {
+  editIdx = i; const it = cart[i];
+  $("#editId").textContent = `(${it.id} · ข้อ ${i + 1})`;
+  $("#eQ").value = it.question; $("#eExp").value = it.explanation; $("#eSvg").value = it.svg || ""; $("#eDiff").value = it.difficulty;
+  $("#eOpts").innerHTML = it.options.map(optRow).join("");
+  refreshAnsSelect(it.options.length, it.answer);
+  $("#eSvgPrev").innerHTML = cleanSvg(it.svg);
+  $("#editDlg").showModal();
+}
+function currentEditOpts() { return [...document.querySelectorAll(".eOpt")].map((x) => x.value); }
+
+/* ---------- coverage ---------- */
+function renderCoverage() {
+  const all = bank();
+  const cell = (s, g, gi) => {
+    const items = all.filter((i) => i.subject === s && i.grade === g);
+    const ind = new Set(items.map((i) => i.indicatorCode)).size;
+    const tot = IND_TOTALS[s][gi];
+    const cls = !items.length ? "bg-slate-50 text-slate-400" : ind >= tot ? "bg-emerald-100" : "bg-amber-50";
+    return `<td class="text-center ${cls}">${items.length ? `<b>${items.length}</b> ข้อ<div class="text-xs">${ind}/${tot} ตัวชี้วัด</div>` : `0/${tot}`}</td>`;
+  };
+  $("#coverage").innerHTML = `<table class="bp w-full border-collapse min-w-[560px]"><thead><tr><th class="text-left">กลุ่มสาระ</th>${GRADES.map((g) => `<th>${g}</th>`).join("")}</tr></thead>
+    <tbody>${SUBJECTS.map((s) => `<tr><td class="font-semibold">${esc(s)}</td>${GRADES.map((g, gi) => cell(s, g, gi)).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
+/* ---------- import / export JSON ---------- */
+/* ยืนยันในหน้าเว็บ (ใช้แทน confirm() ซึ่งบางเบราว์เซอร์/หน้าเว็บที่ฝังไว้ไม่แสดง) */
+function askConfirm(msg) {
+  const dlg = $("#askDlg"); $("#askMsg").textContent = msg; dlg.returnValue = "";
+  return new Promise((res) => { dlg.addEventListener("close", () => res(dlg.returnValue === "yes"), { once: true }); dlg.showModal(); });
+}
+/* บันทึกไฟล์: บนเว็บ claude.ai ใช้ช่องทางดาวน์โหลดของแพลตฟอร์ม, เปิดเป็นไฟล์ในเครื่องใช้การดาวน์โหลดปกติ */
+let dlApi;
+function downloadsApi() {
+  if (dlApi === undefined) {
+    dlApi = (window.claude && typeof window.claude.use === "function")
+      ? Promise.race([window.claude.use("downloads").catch(() => null), new Promise((r) => setTimeout(() => r(null), 8000))])
+      : Promise.resolve(null);
+  }
+  return dlApi;
+}
+async function download(blob, name) {
+  const api = await downloadsApi();
+  if (api) {
+    try { await api.save({ filename: name, data: blob }); toast("บันทึกไฟล์แล้ว: " + name); }
+    catch (e) {
+      const c = e && e.code;
+      if (c === "declined") toast("ยกเลิกการบันทึกไฟล์");
+      else if (c === "rate_limited") toast("มีหน้าต่างบันทึกไฟล์เปิดอยู่ กรุณารอสักครู่แล้วลองใหม่");
+      else if (c === "host_unavailable") toast("แอปนี้บันทึกไฟล์ไม่ได้ กรุณาเปิดในเบราว์เซอร์บนคอมพิวเตอร์");
+      else toast("บันทึกไฟล์ไม่สำเร็จ (" + (c || "error") + ")");
+    }
+    return;
+  }
+  if (window.saveAs) { window.saveAs(blob, name); return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function exportJson(items, name) {
+  const data = { format: "itembank-v1", exportedAt: new Date().toISOString(), count: items.length, items };
+  download(new Blob([JSON.stringify(data, null, 1)], { type: "application/json" }), name);
+}
+function importText(text, source) {
+  let data;
+  try { data = JSON.parse(text); } catch (e) { return `<div class="text-red-700">❌ ${esc(source)}: ไม่ใช่ JSON ที่ถูกต้อง (${esc(e.message)})</div>`; }
+  const arr = Array.isArray(data) ? data : Array.isArray(data.items) ? data.items : null;
+  if (!arr) return `<div class="text-red-700">❌ ${esc(source)}: ไม่พบรายการข้อสอบ (ต้องเป็น array หรือมีคีย์ items)</div>`;
+  let ok = 0, upd = 0, bad = 0;
+  const embIds = new Set((EMBEDDED_ITEMS || []).map((i) => i.id));
+  arr.forEach((raw, i) => {
+    const it = normalizeItem(raw, i); if (!it) { bad++; return; }
+    const k = imported.findIndex((x) => x.id === it.id);
+    if (k >= 0 || embIds.has(it.id)) upd++; else ok++;
+    if (k >= 0) imported[k] = it; else imported.push(it);
+  });
+  store.set("ib_imported_v1", imported);
+  return `<div class="text-emerald-800">✅ ${esc(source)}: เพิ่มใหม่ ${ok} ข้อ · แทนที่ ${upd} ข้อ${bad ? ` · <span class="text-red-700">ข้ามข้อมูลไม่สมบูรณ์ ${bad} ข้อ</span>` : ""}</div>`;
+}
+function afterDataChange() { fillSelects(); renderStats(); renderBank(); renderCoverage(); }
+
+/* =====================================================================
+   ส่งออก Word (.docx) — แปลง SVG → Canvas → PNG (2x) แล้วแทรกใต้โจทย์
+   ===================================================================== */
+async function svgToPng(svgStr, scale = 2) {
+  const clean = cleanSvg(svgStr); if (!clean) return null;
+  const doc = new DOMParser().parseFromString(clean, "image/svg+xml");
+  const el = doc.documentElement;
+  let w = parseFloat(el.getAttribute("width")), h = parseFloat(el.getAttribute("height"));
+  const vb = (el.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+  if (!(w > 0) || !(h > 0)) { w = vb[2] || 360; h = vb[3] || 220; }
+  el.setAttribute("width", w); el.setAttribute("height", h);
+  const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(el));
+  const img = new Image();
+  await new Promise((res, rej) => { img.onload = res; img.onerror = () => rej(new Error("โหลดภาพ SVG ไม่สำเร็จ")); img.src = url; });
+  const c = document.createElement("canvas");
+  c.width = Math.round(w * scale); c.height = Math.round(h * scale);
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.drawImage(img, 0, 0, c.width, c.height);
+  const blob = await new Promise((r) => c.toBlob(r, "image/png"));
+  return { data: new Uint8Array(await blob.arrayBuffer()), w, h };
+}
+
+async function exportDocx() {
+  if (!cart.length) return toast("ยังไม่มีข้อสอบในชุด");
+  if (!window.docx) return toast("โหลดไลบรารี docx ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วรีเฟรชหน้า");
+  const btn = $("#btnDocx"); btn.disabled = true; btn.classList.add("opacity-60");
+  const status = $("#docxStatus");
+  try {
+    const { Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, WidthType, AlignmentType, PageBreak, BorderStyle, ShadingType, TableLayoutType } = docx;
+    const CONTENT_W = 9638; /* A4 กว้าง 11906 twip − ขอบซ้าย/ขวา 1134 × 2 */
+    const tw = (pct) => Math.round((pct * CONTENT_W) / 100);
+    const FONT = "TH SarabunPSK", SZ = 32;
+    const run = (text, o = {}) => new TextRun({ text: String(text), font: FONT, size: o.size || SZ, bold: !!o.bold, underline: o.underline ? {} : undefined });
+    /* ข้อความที่มีเศษส่วน → สมการ Word (ตัวเศษบน ตัวส่วนล่าง) */
+    const rich = (text, o = {}) => fracParts(text).map((p) => p.t != null ? run(p.t, o)
+      : new docx.Math({ children: [...(p.w ? [new docx.MathRun(p.w)] : []), new docx.MathFraction({ numerator: [new docx.MathRun(p.n)], denominator: [new docx.MathRun(p.d)] })] }));
+    const P = (children, o = {}) => new Paragraph({ children: Array.isArray(children) ? children : [children], alignment: o.align,
+      spacing: { before: o.before || 0, after: o.after ?? 0, line: o.line || 276 }, indent: o.indent, keepNext: !!o.keepNext, keepLines: true });
+    const H = header, n = cart.length;
+    const full = String(H.full || "").trim() || String(n);
+    const subj = H.subject || [...new Set(cart.map((i) => i.subject))].join(", ");
+    const grd = H.grade || [...new Set(cart.map((i) => GRADE_FULL[i.grade] || i.grade))].join(", ");
+    const body = [];
+
+    /* ---- หัวกระดาษ ---- */
+    if (H.school) body.push(P(run(H.school, { bold: true, size: 36 }), { align: AlignmentType.CENTER }));
+    body.push(P(run(H.title || "แบบทดสอบ", { bold: true, size: 36 }), { align: AlignmentType.CENTER }));
+    body.push(P(run(`กลุ่มสาระการเรียนรู้${subj}   ชั้น${grd}`, { bold: true }), { align: AlignmentType.CENTER }));
+    const termLine = [H.term ? `ภาคเรียนที่ ${H.term}` : "", H.year ? `ปีการศึกษา ${H.year}` : ""].filter(Boolean).join("   ");
+    if (termLine) body.push(P(run(termLine, { bold: true }), { align: AlignmentType.CENTER }));
+    body.push(P(run(`จำนวน ${n} ข้อ   คะแนนเต็ม ${full} คะแนน   เวลา ${H.time || "......"} นาที`, { bold: true }), { align: AlignmentType.CENTER, after: 120 }));
+    body.push(P(run("ชื่อ-สกุล .................................................................  ชั้น ............  เลขที่ ............"), { after: 120 }));
+    if (String(H.instr || "").trim()) {
+      body.push(P(run("คำชี้แจง", { bold: true, underline: true })));
+      String(H.instr).split(/\n/).filter((l) => l.trim()).forEach((l) => body.push(P(run(l), { indent: { left: 567 } })));
+    }
+    body.push(new Paragraph({ border: { bottom: { color: "000000", style: BorderStyle.SINGLE, size: 8, space: 1 } }, spacing: { after: 200 }, children: [] }));
+
+    /* ---- ข้อสอบ ---- */
+    for (let i = 0; i < n; i++) {
+      const it = cart[i];
+      status.textContent = `กำลังสร้างข้อ ${i + 1}/${n} …`;
+      body.push(P([run(`${i + 1}. `, { bold: true }), ...rich(it.question)], { keepNext: true, before: 120, indent: { left: 425, hanging: 425 } }));
+      if (it.svg) {
+        try {
+          const png = await svgToPng(it.svg, 2);
+          if (png) body.push(new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 80, after: 80 },
+            children: [new ImageRun({ type: "png", data: png.data, transformation: { width: Math.round(png.w), height: Math.round(png.h) } })] }));
+        } catch (e) { body.push(P(run("[ไม่สามารถแปลงภาพประกอบได้]", { size: 24 }), { align: AlignmentType.CENTER })); }
+      }
+      it.options.forEach((o, j) => body.push(P([run(`${LETTERS[j]}. `), ...rich(o)], { indent: { left: 850 }, keepNext: j < it.options.length - 1 })));
+    }
+
+    /* ---- ส่วนสำหรับครู ---- */
+    if (H.teacher) {
+      const cellBorders = { top: { style: BorderStyle.SINGLE, size: 4, color: "555555" }, bottom: { style: BorderStyle.SINGLE, size: 4, color: "555555" },
+        left: { style: BorderStyle.SINGLE, size: 4, color: "555555" }, right: { style: BorderStyle.SINGLE, size: 4, color: "555555" } };
+      const cell = (text, pct, o = {}) => new TableCell({
+        width: { size: tw(pct), type: WidthType.DXA }, borders: cellBorders,
+        shading: o.head ? { fill: "D9E2F3", type: ShadingType.CLEAR, color: "auto" } : undefined,
+        margins: { top: 40, bottom: 40, left: 80, right: 80 },
+        children: String(text).split("\n").map((t) => new Paragraph({ alignment: o.center ? AlignmentType.CENTER : AlignmentType.LEFT, children: rich(t, { size: 28, bold: !!o.head }) }))
+      });
+      body.push(new Paragraph({ children: [new PageBreak()] }));
+      body.push(P(run("ส่วนสำหรับครูผู้สอน: เฉลยและตารางวิเคราะห์ตัวชี้วัดปลายทางรายข้อ", { bold: true, size: 36 }), { align: AlignmentType.CENTER }));
+      body.push(P(run(`${H.title || "แบบทดสอบ"}  ${subj}  ชั้น${grd}`), { align: AlignmentType.CENTER, after: 160 }));
+      body.push(P(run("เฉลยโดยสรุป", { bold: true })));
+      const keys = cart.map((it, i) => `${i + 1}.${LETTERS[it.answer]}`);
+      for (let k = 0; k < keys.length; k += 10) body.push(P(run(keys.slice(k, k + 10).join("    "))));
+      body.push(P(run("ตารางวิเคราะห์ตัวชี้วัดปลายทางรายข้อ", { bold: true }), { before: 200, after: 80, keepNext: true }));
+      const rows = [new TableRow({ tableHeader: true, children: [cell("ข้อที่", 7, { head: 1, center: 1 }), cell("รหัสตัวชี้วัดปลายทาง", 14, { head: 1, center: 1 }),
+        cell("คำอธิบายตัวชี้วัด", 27, { head: 1, center: 1 }), cell("คำตอบ", 14, { head: 1, center: 1 }), cell("คำอธิบายเฉลย", 38, { head: 1, center: 1 })] })];
+      cart.forEach((it, i) => rows.push(new TableRow({ cantSplit: false, children: [
+        cell(i + 1, 7, { center: 1 }), cell(`${it.indicatorCode}\n(${it.difficulty})`, 14, { center: 1 }), cell(it.indicatorText, 27),
+        cell(`${LETTERS[it.answer]}. ${it.options[it.answer]}`, 14), cell(it.explanation, 38)] })));
+      body.push(new Table({ width: { size: CONTENT_W, type: WidthType.DXA }, layout: TableLayoutType.FIXED, columnWidths: [7, 14, 27, 14, 38].map(tw), rows }));
+
+      body.push(P(run("สรุปผังการสร้างข้อสอบ (Test Blueprint)", { bold: true }), { before: 240, after: 80, keepNext: true }));
+      const bp = blueprintRows(cart);
+      const bRows = [new TableRow({ tableHeader: true, children: [cell("รหัสตัวชี้วัด", 16, { head: 1, center: 1 }), cell("ตัวชี้วัดปลายทาง", 40, { head: 1, center: 1 }),
+        cell("ข้อที่", 16, { head: 1, center: 1 }), cell("ง่าย", 7, { head: 1, center: 1 }), cell("กลาง", 7, { head: 1, center: 1 }), cell("ยาก", 7, { head: 1, center: 1 }), cell("รวม", 7, { head: 1, center: 1 })] })];
+      bp.forEach((r) => bRows.push(new TableRow({ children: [cell(r.it.indicatorCode, 16, { center: 1 }), cell(r.it.indicatorText, 40), cell(r.nums.join(", "), 16, { center: 1 }),
+        cell(r.e, 7, { center: 1 }), cell(r.m, 7, { center: 1 }), cell(r.h, 7, { center: 1 }), cell(r.nums.length, 7, { center: 1 })] })));
+      const t = bp.reduce((a, r) => ({ e: a.e + r.e, m: a.m + r.m, h: a.h + r.h }), { e: 0, m: 0, h: 0 });
+      bRows.push(new TableRow({ children: [cell("รวม", 16, { head: 1, center: 1 }), cell(`${bp.length} ตัวชี้วัด`, 40, { head: 1 }), cell("", 16, { head: 1 }),
+        cell(t.e, 7, { head: 1, center: 1 }), cell(t.m, 7, { head: 1, center: 1 }), cell(t.h, 7, { head: 1, center: 1 }), cell(n, 7, { head: 1, center: 1 })] }));
+      body.push(new Table({ width: { size: CONTENT_W, type: WidthType.DXA }, layout: TableLayoutType.FIXED, columnWidths: [16, 40, 16, 7, 7, 7, 7].map(tw), rows: bRows }));
+    }
+
+    const doc = new Document({
+      creator: H.school || "ระบบคลังข้อสอบ", title: H.title || "แบบทดสอบ",
+      sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1134, bottom: 1134, left: 1134, right: 1134 } } }, children: body }]
+    });
+    status.textContent = "กำลังรวมไฟล์ …";
+    const blob = await Packer.toBlob(doc);
+    const safe = (s) => String(s).replace(/[\\/:*?"<>|]+/g, "").replace(/\s+/g, "_").slice(0, 40);
+    download(blob, `ข้อสอบ_${safe(subj)}_${safe(H.grade || cart[0].grade)}_${n}ข้อ.docx`);
+    status.textContent = `✅ สร้างไฟล์ Word สำเร็จ (${n} ข้อ) — แนะนำให้ติดตั้งฟอนต์ TH SarabunPSK เพื่อการแสดงผลที่ถูกต้อง`;
+  } catch (e) {
+    console.error(e); status.textContent = "❌ สร้างไฟล์ไม่สำเร็จ: " + e.message;
+  } finally { btn.disabled = false; btn.classList.remove("opacity-60"); }
+}
+
+/* =====================================================================
+   ส่งออก Word ตาม "แบบฟอร์มข้อสอบโรงเรียนบ้านบึงกาฬ"
+   ใช้ไฟล์แม่แบบ .docx ของโรงเรียน (ฝังไว้ในไฟล์นี้) แล้วเติมข้อมูลด้วย JSZip
+   หน้าปก: โลโก้ หัวกระดาษ คำชี้แจง ตัวชี้วัด กล่องลงชื่อ
+   หน้าข้อสอบ: ตอนที่ 1 ปรนัย จัด 2 คอลัมน์ มีเส้นคั่นกลาง | ตอนที่ 2 อัตนัย (ถ้ามี)
+   ===================================================================== */
+const FORM_DOCX_B64 = "";
+const FX = {
+  esc: (s) => String(s ?? "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, "")
+    .replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])),
+  rpr(o = {}) {
+    const sz = o.sz || 32;
+    return `<w:rPr><w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/>${o.b ? "<w:b/><w:bCs/>" : ""}` +
+      `${o.color ? `<w:color w:val="${o.color}"/>` : ""}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>${o.u ? `<w:u w:val="${o.u}"/>` : ""}</w:rPr>`;
+  },
+  /* run: \t = แท็บ, \n = ขึ้นบรรทัดใหม่ในย่อหน้าเดียวกัน */
+  r(text, o = {}) {
+    const inner = String(text ?? "").split(/(\t|\n)/).filter((s) => s !== "").map((s) =>
+      s === "\t" ? "<w:tab/>" : s === "\n" ? "<w:br/>" : `<w:t xml:space="preserve">${FX.esc(s)}</w:t>`).join("");
+    return inner ? `<w:r>${FX.rpr(o)}${inner}</w:r>` : "";
+  },
+  p(runs, o = {}) {
+    const tabs = o.tabs ? `<w:tabs>${o.tabs.map((t) => typeof t === "object"
+      ? `<w:tab w:val="${t.val || "left"}"${t.leader ? ` w:leader="${t.leader}"` : ""} w:pos="${t.pos}"/>`
+      : `<w:tab w:val="left" w:pos="${t}"/>`).join("")}</w:tabs>` : "";
+    const sp = (o.before != null || o.after != null || o.line) ? `<w:spacing${o.before != null ? ` w:before="${o.before}"` : ""}${o.after != null ? ` w:after="${o.after}"` : ""}${o.line ? ` w:line="${o.line}" w:lineRule="auto"` : ""}/>` : "";
+    const ind = o.ind ? `<w:ind w:left="${o.ind.left || 0}"${o.ind.hanging ? ` w:hanging="${o.ind.hanging}"` : ""}${o.ind.firstLine ? ` w:firstLine="${o.ind.firstLine}"` : ""}/>` : "";
+    return `<w:p><w:pPr>${o.keepNext ? "<w:keepNext/>" : ""}${o.keepLines ? "<w:keepLines/>" : ""}${tabs}${sp}${ind}${o.jc ? `<w:jc w:val="${o.jc}"/>` : ""}${FX.rpr(o.rpr || {})}</w:pPr>${runs}</w:p>`;
+  },
+  /* เศษส่วนเป็นสมการ Word (OMML): ตัวเศษบน เส้นคั่น ตัวส่วนล่าง */
+  math(p, o = {}) {
+    const sz = o.msz || 28;
+    const mr = (t) => `<m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/>${o.b ? "<w:b/>" : ""}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr><m:t>${FX.esc(t)}</m:t></m:r>`;
+    return `<m:oMath>${p.w ? mr(p.w) : ""}<m:f><m:num>${mr(p.n)}</m:num><m:den>${mr(p.d)}</m:den></m:f></m:oMath>`;
+  },
+  rich(text, o = {}) { return fracParts(text).map((p) => p.t != null ? FX.r(p.t, o) : FX.math(p, Object.assign({ msz: (o.sz || 32) - 4 }, o.b ? { b: true } : {}))).join(""); },
+  pageBreak: () => `<w:p><w:r><w:br w:type="page"/></w:r></w:p>`,
+  img(rid, id, cx, cy) {
+    const A = "http://schemas.openxmlformats.org/drawingml/2006/main", PIC = "http://schemas.openxmlformats.org/drawingml/2006/picture";
+    return `<w:r><w:rPr><w:noProof/></w:rPr><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/>` +
+      `<wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="${id}" name="Picture ${id}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="${A}" noChangeAspect="1"/></wp:cNvGraphicFramePr>` +
+      `<a:graphic xmlns:a="${A}"><a:graphicData uri="${PIC}"><pic:pic xmlns:pic="${PIC}"><pic:nvPicPr><pic:cNvPr id="${id}" name="q${id}.png"/><pic:cNvPicPr/></pic:nvPicPr>` +
+      `<pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm>` +
+      `<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+  },
+  /* ตาราง: widths = twip, rows = [{cells:[{t, center, head}], head:bool}] */
+  table(widths, rows, sz = 28) {
+    const total = widths.reduce((a, b) => a + b, 0);
+    const bd = (n) => `<w:${n} w:val="single" w:sz="4" w:space="0" w:color="000000"/>`;
+    const tr = rows.map((row) => `<w:tr><w:trPr><w:cantSplit/>${row.head ? "<w:tblHeader/>" : ""}</w:trPr>` + row.cells.map((c, j) => {
+      const paras = String(c.t ?? "").split("\n").map((line) => FX.p(FX.rich(line, { sz, b: row.head || c.b }), { jc: (row.head || c.center) ? "center" : "left", rpr: { sz } })).join("");
+      return `<w:tc><w:tcPr><w:tcW w:w="${widths[j]}" w:type="dxa"/>${c.span ? `<w:gridSpan w:val="${c.span}"/>` : ""}${row.head || c.shade ? `<w:shd w:val="clear" w:color="auto" w:fill="D9D9D9"/>` : ""}</w:tcPr>${paras}</w:tc>`;
+    }).join("") + `</w:tr>`).join("");
+    return `<w:tbl><w:tblPr><w:tblW w:w="${total}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>${["top", "left", "bottom", "right", "insideH", "insideV"].map(bd).join("")}</w:tblBorders>` +
+      `<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="20" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:bottom w:w="20" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
+      `<w:tblGrid>${widths.map((w) => `<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>${tr}</w:tbl>`;
+  }
+};
+
+function b64ToBytes(b64) {
+  const bin = atob(b64); const u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return u;
+}
+
+async function exportSchoolForm() {
+  if (!cart.length) return toast("ยังไม่มีข้อสอบในชุด");
+  if (!window.JSZip) return toast("โหลดไลบรารี JSZip ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วรีเฟรชหน้า");
+  const btn = $("#btnDocx"); btn.disabled = true; btn.classList.add("opacity-60");
+  const status = $("#docxStatus");
+  try {
+    const H = header, n = cart.length;
+    const tpl = FORM_DOCX_B64.length > 100 ? FORM_DOCX_B64 : (await (await fetch(DATA_DIR + "form_template.txt")).text()).trim();
+    const zip = await JSZip.loadAsync(b64ToBytes(tpl));
+    let xml = await zip.file("word/document.xml").async("string");
+    let rels = await zip.file("word/_rels/document.xml.rels").async("string");
+
+    /* ---------- ข้อมูลหัวกระดาษ ---------- */
+    const school = String(H.school || "").trim() || "โรงเรียนบ้านบึงกาฬ";
+    const area = String(H.area || "").trim() || "สำนักงานเขตพื้นที่การศึกษาประถมศึกษาบึงกาฬ";
+    const subj = String(H.subject || "").trim() || [...new Set(cart.map((i) => i.subject))].join(", ");
+    const gDigits = (String(H.grade || "").match(/[1-6๑-๖]/g) || []).join(", ")
+      || [...new Set(cart.map((i) => String(i.grade).replace(/\D/g, "")))].sort().join(", ");
+    const etype = H.etype == null ? "ปลายปี" : String(H.etype);
+    const year = String(H.year || "").trim() || "........";
+    const time = String(H.time || "").trim() || ".....";
+    const p1s = String(H.p1s || "").trim() || String(n);
+    const p2lines = String(H.p2q || "").split(/\n/).map((s) => s.trim()).filter(Boolean);
+    const p2n = p2lines.length || Math.max(0, Math.min(30, parseInt(H.p2n, 10) || 0));
+    const p2s = String(H.p2s || "").trim() || (p2n ? "....." : "0");
+    const num = (s) => { const v = parseFloat(String(s).replace(/[๐-๙]/g, (d) => "๐๑๒๓๔๕๖๗๘๙".indexOf(d))); return isFinite(v) ? v : null; };
+    const full = String(H.full || "").trim() || (num(p1s) != null && (p2n === 0 || num(p2s) != null) ? String(num(p1s) + (p2n ? num(p2s) : 0)) : ".....");
+    const optCounts = [...new Set(cart.map((i) => i.options.length))].sort();
+    const optText = optCounts.length === 1 ? `${optCounts[0]} ตัวเลือก` : `${optCounts[0]}–${optCounts[optCounts.length - 1]} ตัวเลือก`;
+    const B = { b: true }, rB = { b: true };
+
+    const P1 = FX.p(FX.r(school, B) + FX.r("\t", B) + FX.r(area, B), { tabs: [6237], jc: "both", rpr: rB });
+    const P2 = FX.p(FX.r(`ข้อสอบวัดผลการเรียนรู้${etype}`, B) + FX.r("\t", B) + FX.r(`ปีการศึกษา ${year}`, B) + FX.r("\t", B) +
+      FX.r(`ระดับชั้นประถมศึกษาปีที่ ${gDigits || ".."}`, B), { tabs: [4395, 8080], rpr: rB });
+    const P3 = FX.p(FX.r(`วิชา ${subj}`, B) + FX.r("\t", B) + FX.r(`เวลา ${time} นาที`, B) + FX.r("\t", B) + FX.r(`คะแนนเต็ม ${full} คะแนน`, B), { tabs: [4395, 8364], rpr: rB });
+    const parts = p2n ? 2 : 1;
+    const P5 = FX.p(FX.r("คำชี้แจง", B) + FX.r(parts === 2 ? "   1.  แบบทดสอบแบ่งออกเป็น  2  ตอน" : "   1.  แบบทดสอบมี  1  ตอน"), { tabs: [999] });
+    const P6 = FX.p(FX.r(`ตอนที่ 1  เป็นแบบปรนัย ชนิดเลือกตอบ ${optText}\t\tจำนวน  ${n}  ข้อ  ${p1s}  คะแนน`), { ind: { left: 720, firstLine: 720 } });
+    const P7 = parts === 2 ? FX.p(FX.r(`ตอนที่ 2  เป็นแบบอัตนัย\t\t\t\tจำนวน  ${p2n}  ข้อ  ${p2s}  คะแนน`), { ind: { left: 720, firstLine: 720 } }) : "";
+    const P8 = FX.p(FX.r("\t   2.  ห้ามนำแบบทดสอบออกนอกห้องสอบ"));
+    const P9 = FX.p(FX.r("\t   3.  ห้ามเปิดทำข้อสอบก่อนได้รับอนุญาต"));
+
+    /* ---------- ตัวชี้วัด (ให้พอดีหน้าปก) ---------- */
+    const bp = blueprintRows(cart);
+    const BUDGET = parts === 2 ? 8 : 9, CPL = 105;
+    const coverInd = (s) => String(s).replace(/\s*\[หมายเหตุ[^\]]*\]\s*/g, " ").trim();
+    const fullLines = bp.reduce((a, r) => a + Math.ceil((r.it.indicatorCode.length + coverInd(r.it.indicatorText).length + 4) / CPL), 0);
+    let IND;
+    if (fullLines <= BUDGET) {
+      IND = bp.map((r, i) => FX.p(FX.r(`${i + 1}. ${r.it.indicatorCode}  ${coverInd(r.it.indicatorText)}`, { sz: 28 }), { ind: { left: 340, hanging: 340 }, rpr: { sz: 28 } })).join("");
+    } else {
+      const codes = bp.map((r) => r.it.indicatorCode);
+      const MAXC = 48, shown = codes.slice(0, MAXC).join(",  ") + (codes.length > MAXC ? `  และอีก ${codes.length - MAXC} ตัวชี้วัด` : "");
+      IND = FX.p(FX.r(`จำนวน ${codes.length} ตัวชี้วัด ได้แก่  ${shown}`, { sz: 28 }), { jc: "both", rpr: { sz: 28 } }) +
+        FX.p(FX.r("(รายละเอียดตัวชี้วัดและข้อสอบรายข้อ ดูในตารางวิเคราะห์ตัวชี้วัดปลายทาง ส่วนสำหรับครูผู้สอน)", { sz: 26 }), { rpr: { sz: 26 } });
+    }
+    const LINK = FX.p(FX.r("ศึกษาข้อมูลเพิ่มเติม เกี่ยวกับตัวชี้วัด ได้ที่ ", { color: "FF0000" }) + FX.r(String(H.link || "").trim(), { color: "FF0000" }), { tabs: [999], rpr: { color: "FF0000" } });
+
+    /* ---------- ตอนที่ 1 : ข้อสอบ 2 คอลัมน์ ---------- */
+    const COL_EMU = 2834640; /* กว้างภาพสูงสุด ≈ 3.1 นิ้ว (คอลัมน์กว้าง ≈ 3.39 นิ้ว) */
+    const q = [];
+    for (let i = 0; i < n; i++) {
+      const it = cart[i];
+      status.textContent = `กำลังสร้างข้อ ${i + 1}/${n} …`;
+      const qLines = String(it.question).split(/\n/);
+      q.push(FX.p(FX.r(`${i + 1}.\t`) + qLines.map((l) => FX.rich(l)).join(FX.r("\n")), { keepNext: true, keepLines: true, before: i ? 140 : 0, tabs: [454], ind: { left: 454, hanging: 454 } }));
+      if (it.svg) {
+        try {
+          const png = await svgToPng(it.svg, 2.5);
+          if (png) {
+            const k = i + 1, rid = `rIdQ${k}`;
+            zip.file(`word/media/q${k}.png`, png.data);
+            rels = rels.replace("</Relationships>", `<Relationship Id="${rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/q${k}.png"/></Relationships>`);
+            const cx = Math.round(Math.min(COL_EMU, (png.w / 360) * COL_EMU)), cy = Math.round((cx * png.h) / png.w);
+            q.push(FX.p(FX.img(rid, 1000 + k, cx, cy), { keepNext: true, jc: "center", before: 40, after: 40 }));
+          }
+        } catch (e) { q.push(FX.p(FX.r("[ไม่สามารถแปลงภาพประกอบได้]", { sz: 26 }), { keepNext: true, jc: "center" })); }
+      }
+      it.options.forEach((o, j) => q.push(FX.p(FX.r(`${LETTERS[j]}.\t`) + FX.rich(o), {
+        keepNext: j < it.options.length - 1, keepLines: true, tabs: [851], ind: { left: 851, hanging: 425 } })));
+    }
+
+    /* ---------- ตอนที่ 2 : อัตนัย ---------- */
+    let PART2 = "";
+    if (p2n) {
+      PART2 += FX.pageBreak();
+      PART2 += FX.p(FX.r("ตอนที่ 2", { b: true, u: "double" }) + FX.r("  คำชี้แจง : ให้นักเรียนแสดงวิธีทำอย่างละเอียด"), { before: 240, after: 120, line: 276 });
+      const dots = { tabs: [{ val: "right", leader: "dot", pos: 10440 }], line: 360 };
+      for (let k = 0; k < p2n; k++) {
+        const qt = p2lines[k] || "";
+        PART2 += FX.p(FX.r(`${k + 1}.  `) + (qt ? FX.rich(qt) : FX.r("\t")), qt ? { keepNext: true, before: 160, ind: { left: 397, hanging: 397 } } : Object.assign({ keepNext: true, before: 160 }, dots));
+        for (let L = 0; L < 6; L++) PART2 += FX.p(FX.r("\t"), Object.assign({ keepNext: L < 5 }, dots));
+      }
+    }
+
+    /* ---------- ส่วนสำหรับครูผู้สอน ---------- */
+    let TEACHER = "";
+    if (H.teacher) {
+      const W = 10440;
+      TEACHER += FX.pageBreak();
+      TEACHER += FX.p(FX.r("ส่วนสำหรับครูผู้สอน: เฉลยและตารางวิเคราะห์ตัวชี้วัดปลายทางรายข้อ", { b: true, sz: 36 }), { jc: "center" });
+      TEACHER += FX.p(FX.r(`ข้อสอบวัดผลการเรียนรู้${etype}  วิชา${subj}  ชั้นประถมศึกษาปีที่ ${gDigits}  ปีการศึกษา ${year}`), { jc: "center", after: 160 });
+      TEACHER += FX.p(FX.r("1. เฉลยตอนที่ 1", { b: true }), { keepNext: true, after: 60 });
+      const keyRows = [];
+      for (let k = 0; k < n; k += 10) {
+        const cells = [];
+        for (let j = 0; j < 10; j++) { const idx = k + j; cells.push({ t: idx < n ? `${idx + 1}. ${LETTERS[cart[idx].answer]}` : "", center: true }); }
+        keyRows.push({ cells });
+      }
+      TEACHER += FX.table(Array(10).fill(W / 10), keyRows, 30) + FX.p("");
+      TEACHER += FX.p(FX.r("2. ตารางวิเคราะห์ตัวชี้วัดปลายทางรายข้อ", { b: true }), { keepNext: true, before: 200, after: 60 });
+      const aw = [700, 1700, 3000, 1640, 3400];
+      const aRows = [{ head: true, cells: [{ t: "ข้อที่" }, { t: "รหัสตัวชี้วัด\n(ระดับ)" }, { t: "ตัวชี้วัดปลายทาง" }, { t: "คำตอบ" }, { t: "คำอธิบายเฉลย" }] }];
+      cart.forEach((it, i) => aRows.push({ cells: [{ t: i + 1, center: true }, { t: `${it.indicatorCode}\n(${it.difficulty})`, center: true }, { t: it.indicatorText },
+        { t: `${LETTERS[it.answer]}. ${it.options[it.answer]}` }, { t: it.explanation }] }));
+      TEACHER += FX.table(aw, aRows, 26) + FX.p("");
+      TEACHER += FX.p(FX.r("3. ผังการสร้างข้อสอบ (Test Blueprint)", { b: true }), { keepNext: true, before: 200, after: 60 });
+      const bw = [1700, 4200, 2140, 600, 600, 600, 600];
+      const tot = bp.reduce((a, r) => ({ e: a.e + r.e, m: a.m + r.m, h: a.h + r.h }), { e: 0, m: 0, h: 0 });
+      const bRows = [{ head: true, cells: [{ t: "รหัสตัวชี้วัด" }, { t: "ตัวชี้วัดปลายทาง" }, { t: "ข้อที่" }, { t: "ง่าย" }, { t: "กลาง" }, { t: "ยาก" }, { t: "รวม" }] }];
+      bp.forEach((r) => bRows.push({ cells: [{ t: r.it.indicatorCode, center: true }, { t: r.it.indicatorText }, { t: r.nums.join(", "), center: true },
+        { t: r.e, center: true }, { t: r.m, center: true }, { t: r.h, center: true }, { t: r.nums.length, center: true }] }));
+      bRows.push({ cells: [{ t: "รวม", center: true, shade: true, b: true }, { t: `${bp.length} ตัวชี้วัด`, shade: true, b: true }, { t: "", shade: true },
+        { t: tot.e, center: true, shade: true, b: true }, { t: tot.m, center: true, shade: true, b: true }, { t: tot.h, center: true, shade: true, b: true }, { t: n, center: true, shade: true, b: true }] });
+      TEACHER += FX.table(bw, bRows, 26) + FX.p("");
+    }
+
+    /* ---------- เติมลงแม่แบบ ---------- */
+    const fill = { P1, P2, P3, P5, P6, P7, P8, P9, IND, LINK, QUESTIONS: q.join(""), PART2, TEACHER };
+    for (const [k, v] of Object.entries(fill)) {
+      const mk = `<w:p><w:r><w:t>{{${k}}}</w:t></w:r></w:p>`;
+      if (!xml.includes(mk)) throw new Error("แม่แบบไม่สมบูรณ์ (ไม่พบ " + k + ")");
+      xml = xml.split(mk).join(v);
+    }
+    zip.file("word/document.xml", xml);
+    zip.file("word/_rels/document.xml.rels", rels);
+    status.textContent = "กำลังรวมไฟล์ …";
+    const blob = await zip.generateAsync({ type: "blob", compression: "DEFLATE", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+    const safe = (s) => String(s).replace(/[\\/:*?"<>|()]+/g, "").replace(/\s+/g, "_").slice(0, 40);
+    download(blob, `ข้อสอบ${safe(etype)}_${safe(subj)}_ป${safe(gDigits.replace(/,\s*/g, "-"))}_${n}ข้อ.docx`);
+    status.textContent = `✅ สร้างไฟล์ Word ตามแบบฟอร์มโรงเรียนสำเร็จ (${n} ข้อ${p2n ? ` + อัตนัย ${p2n} ข้อ` : ""}) — ควรติดตั้งฟอนต์ TH SarabunPSK`;
+  } catch (e) {
+    console.error(e); status.textContent = "❌ สร้างไฟล์ไม่สำเร็จ: " + e.message;
+  } finally { btn.disabled = false; btn.classList.remove("opacity-60"); }
+}
+
+/* ---------- events ---------- */
+document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".tab-btn").forEach((x) => x.setAttribute("aria-selected", x === b));
+  ["bank", "set", "data"].forEach((t) => ($("#tab-" + t).hidden = t !== b.dataset.tab));
+  if (b.dataset.tab === "set") renderSet();
+  if (b.dataset.tab === "data") renderCoverage();
+  window.scrollTo({ top: 0 });
+}));
+$("#fSubject").addEventListener("change", (e) => { f.subject = e.target.value; f.ind = ""; shown = PAGE; fillSelects(); renderBank(); });
+$("#fGrade").addEventListener("change", (e) => { f.grade = e.target.value; f.ind = ""; shown = PAGE; fillIndSelect(); renderBank(); });
+$("#fInd").addEventListener("change", (e) => { f.ind = e.target.value; shown = PAGE; renderBank(); });
+$("#fDiff").addEventListener("change", (e) => { f.diff = e.target.value; shown = PAGE; renderBank(); });
+$("#fQ").addEventListener("input", (e) => { f.q = e.target.value; shown = PAGE; clearTimeout(renderBank._t); renderBank._t = setTimeout(renderBank, 200); });
+$("#toggleAns").addEventListener("change", (e) => { showAns = e.target.checked; renderBank(); });
+$("#btnReset").addEventListener("click", () => { Object.assign(f, { subject: "", grade: "", ind: "", diff: "", q: "" }); $("#fDiff").value = ""; $("#fQ").value = ""; shown = PAGE; fillSelects(); renderBank(); });
+$("#btnMore").addEventListener("click", () => { shown += PAGE; renderBank(); });
+$("#bankList").addEventListener("click", (e) => { const b = e.target.closest("[data-add]"); if (b) toggleCart(b.dataset.add); });
+$("#btnRandom").addEventListener("click", randomPick);
+$("#btnAddAll").addEventListener("click", () => {
+  const list = filtered(); let k = 0; list.forEach((it) => { if (addToCart(it)) k++; });
+  saveCart(); renderBank(); renderSet(); toast(`เพิ่ม ${k} ข้อ (รวม ${cart.length} ข้อ)`);
+});
+
+$("#headerForm").addEventListener("input", (e) => {
+  const el = e.target.closest("[data-h]"); if (!el) return;
+  header[el.dataset.h] = el.type === "checkbox" ? el.checked : el.value; store.set("ib_header_v1", header);
+  if (el.dataset.h === "fmt") syncFmtUI();
+});
+$("#headerForm").addEventListener("change", (e) => {
+  const el = e.target.closest("[data-h]"); if (!el) return;
+  header[el.dataset.h] = el.type === "checkbox" ? el.checked : el.value; store.set("ib_header_v1", header);
+  if (el.dataset.h === "fmt") syncFmtUI();
+});
+$("#setList").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const i = +b.dataset.i, act = b.dataset.act;
+  if (act === "up" && i > 0) [cart[i - 1], cart[i]] = [cart[i], cart[i - 1]];
+  else if (act === "down" && i < cart.length - 1) [cart[i + 1], cart[i]] = [cart[i], cart[i + 1]];
+  else if (act === "del") { cart.splice(i, 1); renderBank(); }
+  else if (act === "edit") return openEdit(i);
+  renderSet();
+});
+$("#btnShuffle").addEventListener("click", () => { shuffle(cart); renderSet(); toast("สลับลำดับข้อแล้ว"); });
+$("#btnSortInd").addEventListener("click", () => {
+  cart.sort((a, b) => GRADES.indexOf(a.grade) - GRADES.indexOf(b.grade) || codeKey(a.indicatorCode).localeCompare(codeKey(b.indicatorCode)) || DIFFS.indexOf(a.difficulty) - DIFFS.indexOf(b.difficulty));
+  renderSet(); toast("เรียงตามตัวชี้วัดแล้ว");
+});
+$("#btnClearSet").addEventListener("click", async () => { if (cart.length && await askConfirm(`ล้างข้อสอบทั้ง ${cart.length} ข้อออกจากชุด?`)) { cart = []; renderSet(); renderBank(); } });
+$("#btnExportSet").addEventListener("click", () => cart.length ? exportJson(cart, `ชุดข้อสอบ_${cart.length}ข้อ.json`) : toast("ยังไม่มีข้อสอบในชุด"));
+$("#btnDocx").addEventListener("click", () => ((header.fmt || "form") === "form" ? exportSchoolForm() : exportDocx()));
+
+$("#eOpts").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-rm]"); if (!b) return;
+  const opts = currentEditOpts(); if (opts.length <= 2) return toast("ต้องมีอย่างน้อย 2 ตัวเลือก");
+  const cur = +$("#eAns").value; const rm = +b.dataset.rm; opts.splice(rm, 1);
+  $("#eOpts").innerHTML = opts.map(optRow).join(""); refreshAnsSelect(opts.length, cur > rm ? cur - 1 : cur === rm ? 0 : cur);
+});
+$("#eAddOpt").addEventListener("click", () => {
+  const opts = currentEditOpts(); if (opts.length >= 6) return toast("สูงสุด 6 ตัวเลือก");
+  const cur = +$("#eAns").value; opts.push(""); $("#eOpts").innerHTML = opts.map(optRow).join(""); refreshAnsSelect(opts.length, cur);
+});
+$("#eSvg").addEventListener("input", (e) => { $("#eSvgPrev").innerHTML = cleanSvg(e.target.value); });
+$("#editDlg").addEventListener("close", () => {
+  if ($("#editDlg").returnValue !== "save" || editIdx < 0) return;
+  const opts = currentEditOpts().map((o) => o.trim());
+  let ans = +$("#eAns").value;
+  if (!opts[ans]) return toast("ตัวเลือกที่เป็นคำตอบต้องไม่ว่าง — ไม่ได้บันทึก");
+  const kept = opts.map((o, j) => ({ o, j })).filter((x) => x.o);
+  if (kept.length < 2) return toast("ต้องมีอย่างน้อย 2 ตัวเลือก — ไม่ได้บันทึก");
+  ans = kept.findIndex((x) => x.j === ans);
+  Object.assign(cart[editIdx], { question: $("#eQ").value.trim(), options: kept.map((x) => x.o), answer: ans,
+    explanation: $("#eExp").value.trim(), svg: $("#eSvg").value.trim(), difficulty: $("#eDiff").value, _edited: true });
+  renderSet(); toast("บันทึกการแก้ไขแล้ว");
+});
+
+$("#fileImport").addEventListener("change", async (e) => {
+  const logs = [];
+  for (const file of e.target.files) logs.push(importText(await file.text(), file.name));
+  $("#importLog").innerHTML = logs.join(""); e.target.value = ""; afterDataChange();
+});
+$("#btnPaste").addEventListener("click", () => {
+  const t = $("#pasteJson").value.trim(); if (!t) return;
+  $("#importLog").innerHTML = importText(t, "ข้อความที่วาง"); $("#pasteJson").value = ""; afterDataChange();
+});
+$("#btnExportAll").addEventListener("click", () => exportJson(bank(), `คลังข้อสอบทั้งหมด_${bank().length}ข้อ.json`));
+$("#btnExportImported").addEventListener("click", () => imported.length ? exportJson(imported, `ข้อสอบที่นำเข้า_${imported.length}ข้อ.json`) : toast("ยังไม่มีข้อสอบที่นำเข้า"));
+$("#btnClearImported").addEventListener("click", async () => {
+  if (imported.length && await askConfirm(`ลบข้อสอบที่นำเข้าทั้งหมด ${imported.length} ข้อ? (ข้อสอบชุดที่ฝังในระบบไม่ถูกลบ)`)) {
+    imported = []; store.set("ib_imported_v1", imported); afterDataChange(); toast("ลบแล้ว");
+  }
+});
+
+/* ---------- init ---------- */
+{ const y = new Date().getFullYear() + 543; const el = $("#cpYear"); if (el) el.textContent = y; }
+renderHeaderForm(); fillSelects(); renderStats(); renderBank(); renderSet(); renderCoverage();
+if (EMBEDDED_ITEMS === null) loadItems();
+async function loadItems() {
+  const info = $("#bankInfo");
+  try {
+    info.textContent = "กำลังโหลดคลังข้อสอบ …";
+    const res = await fetch(DATA_DIR + "items.json"); if (!res.ok) throw new Error("HTTP " + res.status);
+    const reader = res.body.getReader(); const chunks = []; let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read(); if (done) break;
+      chunks.push(value); got += value.length;
+      info.textContent = `กำลังโหลดคลังข้อสอบ … ${(got / 1048576).toFixed(1)} MB`;
+    }
+    const all = new Uint8Array(got); let o = 0; chunks.forEach((c) => { all.set(c, o); o += c.length; });
+    EMBEDDED_ITEMS = JSON.parse(new TextDecoder().decode(all));
+    afterDataChange(); renderSet();
+  } catch (e) {
+    console.error(e); EMBEDDED_ITEMS = [];
+    info.textContent = location.protocol === "file:"
+      ? "เปิดไฟล์นี้จากเครื่องโดยตรงไม่ได้ กรุณาเปิดผ่านเว็บไซต์ (GitHub Pages) หรือใช้ไฟล์ฉบับออฟไลน์ในโฟลเดอร์ offline"
+      : "โหลดคลังข้อสอบไม่สำเร็จ กรุณารีเฟรชหน้า (" + e.message + ")";
+  }
+}
+</script>
+</body>
+</html>
